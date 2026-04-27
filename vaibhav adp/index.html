@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduPeak — 11th & 12th Study Portal</title>
+  <link rel="stylesheet" href="style.css"/>
+  <!-- Google Fonts: Syne (display) + DM Sans (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════ NAVBAR ═══ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo" onclick="showPage('home')">
+        <span class="logo-icon"><i class="fas fa-bolt"></i></span>
+        Edu<span>Peak</span>
+      </a>
+
+      <!-- Desktop nav links -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" onclick="showPage('home')" data-page="home" class="nav-link active">Home</a></li>
+        <li><a href="#" onclick="showPage('subjects')" data-page="subjects" class="nav-link">Subjects</a></li>
+        <li><a href="#" onclick="showPage('notes')" data-page="notes" class="nav-link">Notes</a></li>
+        <li><a href="#" onclick="showPage('books')" data-page="books" class="nav-link">Books</a></li>
+        <li><a href="#" onclick="showPage('papers')" data-page="papers" class="nav-link">Question Papers</a></li>
+        <li><a href="#" onclick="showPage('videos')" data-page="videos" class="nav-link">Video Lectures</a></li>
+      </ul>
+
+      <!-- Search bar -->
+      <div class="nav-search">
+        <input type="text" id="globalSearch" placeholder="Search topics…" oninput="handleSearch(this.value)"/>
+        <i class="fas fa-search"></i>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Search results dropdown -->
+    <div class="search-dropdown" id="searchDropdown"></div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════ PAGES ═══ -->
+  <main id="mainContent">
+
+    <!-- ─────────────────── HOME PAGE ─────────────────── -->
+    <section id="page-home" class="page active">
+
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-bg-shapes">
+          <div class="shape s1"></div>
+          <div class="shape s2"></div>
+          <div class="shape s3"></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-badge"><i class="fas fa-star"></i> India's #1 Free Study Portal</div>
+          <h1>Ace Your <span>11th &amp; 12th</span> With Confidence</h1>
+          <p>Free notes, NCERT books, past question papers, and video lectures — all in one place for CBSE &amp; State Board students.</p>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="showPage('subjects')"><i class="fas fa-book-open"></i> Explore Subjects</button>
+            <button class="btn-outline" onclick="showPage('videos')"><i class="fas fa-play-circle"></i> Watch Lectures</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><span>6+</span> Subjects</div>
+            <div class="stat"><span>50+</span> Notes</div>
+            <div class="stat"><span>30+</span> Papers</div>
+            <div class="stat"><span>40+</span> Videos</div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="floating-card fc1"><i class="fas fa-atom"></i> Physics</div>
+          <div class="floating-card fc2"><i class="fas fa-flask"></i> Chemistry</div>
+          <div class="floating-card fc3"><i class="fas fa-square-root-alt"></i> Maths</div>
+          <div class="floating-card fc4"><i class="fas fa-dna"></i> Biology</div>
+          <div class="floating-card fc5"><i class="fas fa-laptop-code"></i> Computer</div>
+          <div class="floating-card fc6"><i class="fas fa-landmark"></i> Economics</div>
+        </div>
+      </div>
+
+      <!-- Quick Access -->
+      <div class="section-wrap">
+        <h2 class="section-title">Quick Access</h2>
+        <div class="quick-grid">
+          <div class="quick-card" onclick="showPage('notes')">
+            <div class="qc-icon" style="--c:#f59e0b"><i class="fas fa-file-alt"></i></div>
+            <h3>Study Notes</h3>
+            <p>Chapter-wise concise notes for fast revision</p>
+          </div>
+          <div class="quick-card" onclick="showPage('books')">
+            <div class="qc-icon" style="--c:#10b981"><i class="fas fa-book"></i></div>
+            <h3>NCERT Books</h3>
+            <p>Download official textbooks as PDFs</p>
+          </div>
+          <div class="quick-card" onclick="showPage('papers')">
+            <div class="qc-icon" style="--c:#ef4444"><i class="fas fa-scroll"></i></div>
+            <h3>Question Papers</h3>
+            <p>Board &amp; sample papers with solutions</p>
+          </div>
+          <div class="quick-card" onclick="showPage('videos')">
+            <div class="qc-icon" style="--c:#8b5cf6"><i class="fas fa-video"></i></div>
+            <h3>Video Lectures</h3>
+            <p>Curated YouTube lectures by top educators</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subject showcase -->
+      <div class="section-wrap alt-bg">
+        <h2 class="section-title">Subjects We Cover</h2>
+        <div class="subject-showcase" id="homeSubjectCards"></div>
+      </div>
+
+      <!-- Features strip -->
+      <div class="section-wrap">
+        <div class="features-strip">
+          <div class="feature"><i class="fas fa-infinity"></i><span>100% Free</span></div>
+          <div class="feature"><i class="fas fa-mobile-alt"></i><span>Mobile Friendly</span></div>
+          <div class="feature"><i class="fas fa-sync-alt"></i><span>Regularly Updated</span></div>
+          <div class="feature"><i class="fas fa-shield-alt"></i><span>Ad-Free Experience</span></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ─────────────────── SUBJECTS PAGE ─────────────────── -->
+    <section id="page-subjects" class="page">
+      <div class="page-header">
+        <h1>All Subjects</h1>
+        <p>Select a subject to explore notes, books, papers and videos</p>
+      </div>
+      <div class="section-wrap">
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterSubjects('all',this)">All</button>
+          <button class="filter-btn" onclick="filterSubjects('science',this)">Science</button>
+          <button class="filter-btn" onclick="filterSubjects('maths',this)">Mathematics</button>
+          <button class="filter-btn" onclick="filterSubjects('commerce',this)">Commerce</button>
+        </div>
+        <div class="subjects-grid" id="subjectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ─────────────────── NOTES PAGE ─────────────────── -->
+    <section id="page-notes" class="page">
+      <div class="page-header">
+        <h1>Study Notes</h1>
+        <p>Chapter-wise notes for quick revision</p>
+      </div>
+      <div class="section-wrap">
+        <div class="filter-bar" id="notesFilter"></div>
+        <div class="content-grid" id="notesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ─────────────────── BOOKS PAGE ─────────────────── -->
+    <section id="page-books" class="page">
+      <div class="page-header">
+        <h1>PDF Books</h1>
+        <p>Download NCERT and reference books for free</p>
+      </div>
+      <div class="section-wrap">
+        <div class="filter-bar" id="booksFilter"></div>
+        <div class="content-grid" id="booksGrid"></div>
+      </div>
+    </section>
+
+    <!-- ─────────────────── QUESTION PAPERS PAGE ─────────────────── -->
+    <section id="page-papers" class="page">
+      <div class="page-header">
+        <h1>Question Papers</h1>
+        <p>Board papers, sample papers &amp; previous years</p>
+      </div>
+      <div class="section-wrap">
+        <div class="filter-bar" id="papersFilter"></div>
+        <div class="content-grid" id="papersGrid"></div>
+      </div>
+    </section>
+
+    <!-- ─────────────────── VIDEO LECTURES PAGE ─────────────────── -->
+    <section id="page-videos" class="page">
+      <div class="page-header">
+        <h1>Video Lectures</h1>
+        <p>Learn from India's best educators on YouTube</p>
+      </div>
+      <div class="section-wrap">
+        <div class="filter-bar" id="videosFilter"></div>
+        <div class="video-grid" id="videosGrid"></div>
+      </div>
+    </section>
+
+    <!-- ─────────────────── SEARCH RESULTS PAGE ─────────────────── -->
+    <section id="page-search" class="page">
+      <div class="page-header">
+        <h1>Search Results</h1>
+        <p id="searchResultMeta"></p>
+      </div>
+      <div class="section-wrap">
+        <div class="content-grid" id="searchResultsGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-icon"><i class="fas fa-bolt"></i></span>Edu<span>Peak</span></div>
+        <p>Your free companion for 11th &amp; 12th board preparation. Study smart, score high.</p>
+        <div class="social-links">
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#" onclick="showPage('subjects')">Subjects</a></li>
+          <li><a href="#" onclick="showPage('notes')">Notes</a></li>
+          <li><a href="#" onclick="showPage('books')">Books</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('papers')">Question Papers</a></li>
+          <li><a href="#" onclick="showPage('videos')">Video Lectures</a></li>
+          <li><a href="#">Syllabus</a></li>
+          <li><a href="#">Study Tips</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Subjects</h4>
+        <ul>
+          <li><a href="#" onclick="filterAndShow('Physics')">Physics</a></li>
+          <li><a href="#" onclick="filterAndShow('Chemistry')">Chemistry</a></li>
+          <li><a href="#" onclick="filterAndShow('Mathematics')">Mathematics</a></li>
+          <li><a href="#" onclick="filterAndShow('Biology')">Biology</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 EduPeak. Made with <i class="fas fa-heart"></i> for students across India.</p>
+      <p>All resources are for educational purposes only.</p>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-top" id="backTop" onclick="scrollToTop()" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
